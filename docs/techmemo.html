@@ -53,51 +53,58 @@
 </table>
 
 <br>
-        <h3>windows terminal</h3>
-        <h4>ショートカットキー</h4>
-        <table class="table">
-        <thead>
-            <tr>
-                <th scope="col">入力</th>
-                <th scope="col">機能</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Ctrl + Shift + T</td>
-                <td>新しいタブを作成</td>
-            </tr>
-            <tr>
-                <td>Ctrl + Tab</td>
-                <td>次のタブに移動</td>
-            </tr>
-            <tr>
-                <td>Ctrl + Shift + Tab</td>
-                <td>前のタブに移動</td>
-            </tr>
-            <tr>
-                <td>Alt + Shift + [+]</td>
-                <td>ペインを垂直に分割</td>
-            </tr>
-            <tr>
-                <td>Alt + Shift + [=]</td>
-                <td>ペインを水平に分割</td>
-            </tr>
-            <tr>
-                <td>Alt + 矢印キー</td>
-                <td>分割ペインのフォーカスを移動</td>
-            </tr>
-        </tbody>
-        </table>
 
+<h3>windows terminal</h3>
+<h4>ショートカットキー</h4>
+<table class="table">
+<thead>
+    <tr>
+        <th scope="col">入力</th>
+        <th scope="col">機能</th>
+    </tr>
+</thead>
+<tbody>
+    <tr>
+        <td>Ctrl + Shift + T</td>
+        <td>新しいタブを作成</td>
+    </tr>
+    <tr>
+        <td>Ctrl + Tab</td>
+        <td>次のタブに移動</td>
+    </tr>
+    <tr>
+        <td>Ctrl + Shift + Tab</td>
+        <td>前のタブに移動</td>
+    </tr>
+    <tr>
+        <td>Alt + Shift + [+]</td>
+        <td>ペインを垂直に分割</td>
+    </tr>
+    <tr>
+        <td>Alt + Shift + [=]</td>
+        <td>ペインを水平に分割</td>
+    </tr>
+    <tr>
+        <td>Alt + 矢印キー</td>
+        <td>分割ペインのフォーカスを移動</td>
+    </tr>
+</tbody>
+</table>
+
+<h4>その他</h4>
+・コマンドヘルプ（linuxの"-h"、"--help"オプションに近いもの）
+<pre>> [command] -?</pre>
+・dotnetで新規MAUIプロジェクト作成
+<pre>> dotnet new maui -n [プロジェクトフォルダ名]</pre>
 <br>
-        <h3>windowsにおけるvim設定</h3>
-        <h4>バイナリインストールした場合</h4>
+
+<h3>windowsにおけるvim設定</h3>
+<h4>バイナリインストールした場合</h4>
 ユ―ザの環境変数にvim.exeのパスを追加する。<br>
 →windows terminalから実行できるようになる。<br>
-
 <br>
-        <h4>vimrc設定</h4>
+
+<h4>vimrc設定</h4>
 C:\Users\（ユーザ名）\_vimrcを作成、以下のテキストを記入し保存する。<br>
 <pre class="bg-light">
 "=========================================
@@ -125,27 +132,66 @@ set noswapfile
 set expandtab
 set tabstop=4
 </pre>
+<br>
 
+<h3>vscode</h3>
+<h4>拡張機能</h4>
+・Git Graph<br>
+・Rainbow CSV<br>
+・Live Preview<br>
+<br>
+
+<h3>ブルースクリーン発生後の対応</h3>
+・メモリ診断<br>
+Winキー<br>
+=> 検索欄に「メモリ」<br>
+=> Windowsメモリ診断を実行<br>
+=> 再起動して信頼性確認を実行<br>
+=> 再起動後にメモリチェックが実行される（1時間以上かかる、積んでるメモリサイズによる？）<br>
 <hr>
+
 <h2 id="section_linux">linux全般</h2>
 ・コマンドマニュアル<br>
 <pre>$ man [コマンド]</pre>
+
 ・ユーザを新規追加<br>
 <pre>$ useradd -m [ユーザ名]</pre>
+
 ・ユーザのパスワード変更（-fオプションで強制変更）<br>
 <pre>$ passwd [ユーザ名]</pre>
+
 ・ユーザを既存グループに追加<br>
 <pre>$ usermod -aG [既存グループ名] [ユーザ名]</pre>
+
 ・現在の実行中コマンド一覧を表示<br>
 <pre>$ jobs</pre>
+
 ・対象のジョブをフォアグラウンドにする<br>
 <pre>$ fg %[ジョブID]</pre>
+
 ・vimをサスペンドしてターミナルに戻る<br>
 <pre>（vimコマンド上で）Ctrl + z</pre>
+
 ・日付をYYYYMMDD形式で取得
 <pre>$ date +"%Y%m%d"</pre>
+
 ・日付をYYYYMMDDHHMMSS形式で取得
 <pre>$ date +"%Y%m%d%H%M%S"</pre>
+
+・現在時刻をUNIX時刻表示
+<pre>$ date +%s</pre>
+
+・UNIX時刻をデフォルトの時刻表記に変換
+<pre>$ date --date "@[UNIX時刻]"</pre>
+
+・現在のホスト名を確認
+<pre>$ hostnamectl</pre>
+
+・ホスト名を変更
+<pre>$ hostnamectl set-hostname [設定するホスト名]</pre>
+
+・ユーザのログイン履歴の確認
+<pre>$ last</pre>
 
 <hr>
 <h2 id="section_git">git</h2>
@@ -158,6 +204,10 @@ $ git config --global alias.br branch
 $ git config --global alias.st status
 $ git config --global alias.la "log --all --graph --oneline"
 </pre>
+<h4>コマンド</h4>
+<pre>$ git cherry-pick -n [コミットハッシュ]</pre>
+=> コミットはコピーせずに、変更差分のみを現在のワークツリーに反映する。（-nは--no--commitの略）
+
 
 
 <!--
