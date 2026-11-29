@@ -96,7 +96,20 @@
 <pre>> [command] -?</pre>
 ・dotnetで新規MAUIプロジェクト作成
 <pre>> dotnet new maui -n [プロジェクトフォルダ名]</pre>
+・dotnetプロジェクトのビルド
+<pre>> dotnet build</pre>
+・dotnetプロジェクトに特定のパッケージ追加
+<pre>> dotnet add package CommunityToolkit.Maui</pre>
+・環境変数を確認
+<pre>> $env:[環境変数名]</pre>
 <br>
+
+<h3>WSL</h3>
+・WSLからwindowsファイルシステム
+<pre>/mnt/[ドライブ名]</pre>
+・windowsからWSLファイルシステム
+<pre>\\wsl$</pre>
+
 
 <h3>windowsにおけるvim設定</h3>
 <h4>バイナリインストールした場合</h4>
@@ -139,6 +152,11 @@ set tabstop=4
 ・Git Graph<br>
 ・Rainbow CSV<br>
 ・Live Preview<br>
+<br>
+
+<h3>VisualStudio</h3>
+・マルチカーソル（vscodeのAlt+D相当）：Alt + Shift + .（ピリオド）<br>
+・マルチカーソル全選択：Alt + Shift + :（コロン）<br>
 <br>
 
 <h3>ブルースクリーン発生後の対応</h3>
@@ -204,10 +222,24 @@ $ git config --global alias.br branch
 $ git config --global alias.st status
 $ git config --global alias.la "log --all --graph --oneline"
 </pre>
-<h4>コマンド</h4>
-<pre>$ git cherry-pick -n [コミットハッシュ]</pre>
-=> コミットはコピーせずに、変更差分のみを現在のワークツリーに反映する。（-nは--no--commitの略）
 
+<br>
+<h4>コマンド</h4>
+・コミットはコピーせずに、変更差分のみを現在のワークツリーに反映する。（-nは--no--commitの略）
+<pre>$ git cherry-pick -n [コミットハッシュ]</pre>
+
+<br>
+<h4>github</h4>
+<h6>バイナリ配布時の作業フロー</h6>
+<pre>
+・動作確認
+・リリースzipを用意する。
+・> git tag vXX.YY.ZZ
+・> git push origin vXX.YY.ZZ
+・githubでタグを選択、edit release
+・ファイル添付のところにzipファイルをD&D
+・releaseする。
+</pre>
 
 
 <!--
